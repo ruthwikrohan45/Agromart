@@ -3,6 +3,8 @@ package main;
 
 import entity.*;
 import java.time.LocalDate;
+import dao.*;
+import util.ConcurrencyManager;
 
 public class Main {
     public static void main(String[] args) {
@@ -73,5 +75,24 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.out.println("Validation Error: " + e.getMessage());
         }
+
+        ConcurrencyManager manager = new ConcurrencyManager(
+                new FarmService(),
+                new ProduceService(),
+                new OrderService(),
+                new DeliveryRouteService()
+        );
+
+        System.out.println("Near Expiry: " +
+                manager.bulkNearExpirySweep(7).size());
+
+        System.out.println("Delivery Routes: " +
+                manager.recalculateDeliveryETAs().size());
+
+        System.out.println("Dashboard: " +
+                manager.loadDashboard(7));
+
+        manager.fulfillOrdersParallel(new java.util.ArrayList<>());
+
     }
 }

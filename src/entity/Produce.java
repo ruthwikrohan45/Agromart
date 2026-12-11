@@ -9,7 +9,7 @@ public abstract class Produce {
     private double quantityKg;
     private double pricePerKg;
     private LocalDate bestBeforeDate;
-
+    private Farm farm;
     public Produce() {
     }
 
@@ -60,5 +60,12 @@ public abstract class Produce {
     public LocalDate getBestBeforeDate() { return bestBeforeDate; }
     public void setBestBeforeDate(LocalDate bestBeforeDate) {
         this.bestBeforeDate = bestBeforeDate;
+    }
+    public Farm getFarm() {
+        return farm;
+    }
+
+    public void setFarm(Farm farm) {
+        this.farm = farm;
     }
 }

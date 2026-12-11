@@ -1,10 +1,10 @@
-
 package entity;
 
 import java.time.LocalDate;
 
 public class Perishable extends Produce {
     private int shelfLifeDays;
+    private boolean discountApplied = false;
 
     public Perishable() {
     }
@@ -17,12 +17,20 @@ public class Perishable extends Produce {
     }
 
     public void applyDiscountIfNearExpiry() {
-        if (isNearExpiry(shelfLifeDays)) {
-            System.out.println("Perishable produce is near expiry.");
+        if (isNearExpiry(shelfLifeDays) && !discountApplied) {
+            double discountedPrice = getPricePerKg() * 0.90;
+            setPricePerKg(discountedPrice);
+            discountApplied = true;
+
+            System.out.println("10% discount applied to near-expiry produce.");
+            System.out.println("New Price per Kg: " + getPricePerKg());
         }
     }
 
-    public int getShelfLifeDays() { return shelfLifeDays; }
+    public int getShelfLifeDays() {
+        return shelfLifeDays;
+    }
+
     public void setShelfLifeDays(int shelfLifeDays) {
         this.shelfLifeDays = shelfLifeDays;
     }

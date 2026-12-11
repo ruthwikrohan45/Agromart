@@ -24,6 +24,7 @@ public class Farm {
     }
 
     public void listProduce(Produce produce) {
+        produce.setFarm(this);
         listedProduce.add(produce);
     }
 
